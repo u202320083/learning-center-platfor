@@ -11,6 +11,7 @@ import com.acme.center.platform.learning.interfaces.rest.resources.UpdateCourseR
 import com.acme.center.platform.learning.interfaces.rest.transform.CourseResourceFromEntityAssembler;
 import com.acme.center.platform.learning.interfaces.rest.transform.CreateCourseCommandFromResourceAssembler;
 import com.acme.center.platform.learning.interfaces.rest.transform.UpdateCourseCommandFromResourceAssembler;
+import com.acme.center.platform.shared.interfaces.rest.resources.MessageResource;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -146,6 +147,6 @@ public class CoursesController {
     public ResponseEntity<?> deleteCourse(@PathVariable Long courseId) {
         var deleteCourseCommand = new DeleteCourseCommand(courseId);
         courseCommandService.handle(deleteCourseCommand);
-        return ResponseEntity.ok("Course with given id successfully deleted");
+        return ResponseEntity.ok(new MessageResource("Course with given id successfully deleted"));
     }
 }
